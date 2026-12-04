@@ -7,12 +7,13 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 body{background:#fff;color:var(--ink);font:15px/1.5 "Be Vietnam Pro",system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
-.ctrl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px}
+.ctrl{display:flex;flex:none;flex-wrap:wrap;gap:6px;justify-content:center;padding:8px}
+@media(max-width:480px){.ctrl{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.ctrl::-webkit-scrollbar{display:none}.ctrl button{flex:none;min-height:36px;padding:0 10px;font-size:13px}}
 button{font:500 14px "Be Vietnam Pro",system-ui,sans-serif;min-height:40px;padding:0 14px;border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
 button:hover{background:#eef4fb}
 button[aria-pressed=true],button.main{background:var(--navy);color:#fff}
 button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
-#stage{position:relative;flex:1;min-height:280px;overflow:hidden;touch-action:none;cursor:grab;background:radial-gradient(ellipse at 50% 45%,#fbfcfe 0%,#eef4fb 60%,#dbe8f6 100%)}
+#stage{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:none;cursor:grab;background:radial-gradient(ellipse at 50% 45%,#fbfcfe 0%,#eef4fb 60%,#dbe8f6 100%)}
 #stage:active{cursor:grabbing}
 #view{position:absolute;inset:0;perspective:2600px;perspective-origin:50% 42%}
 #world{position:absolute;left:50%;top:64%;transform-style:preserve-3d}
