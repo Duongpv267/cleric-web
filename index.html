@@ -7,24 +7,24 @@
 <title>Cleric Step With Style</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE confident footwear retailer, bold and plain
    IDEA a big-brand shoe shop front: promo band, split hero, category tiles, clean grid, many-column footer
    PICTURE real Cleric shoe photos large in split heroes and category tiles
    COLOUR white ground, Cleric navy #2f3d6e for bands and panels, pale sky #eaf2fb for alternate sections
-   TYPE Oswald 600 uppercase for headlines (Vietnamese support), Be Vietnam Pro for text
+   TYPE Oswald 700 uppercase headlines, Oswald 500 nav, Montserrat text (both with Vietnamese)
    LAYOUT laptop: full-width bands, split 50/50 heroes, 3-up tiles, 4-up grid; phone: stacked, 2-up grid, swipe rows */
-:root{color-scheme:light;--bg:#fff;--ink:#1a1f33;--navy:#2f3d6e;--navy2:#232e55;--sky:#eaf2fb;--sky2:#d6e6f7;--mute:#5a6380;--line:#e2e6ee;--hl:'Oswald',system-ui,sans-serif}
+:root{color-scheme:light;--bg:#fff;--ink:#1a1f33;--navy:#2f3d6e;--navy2:#232e55;--sky:#eaf2fb;--sky2:#d6e6f7;--mute:#5a6380;--line:#e2e6ee;--hl:'Oswald','Arial Narrow',sans-serif}
 *,*::before,*::after{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:120px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Be Vietnam Pro',system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Montserrat',system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
 img{max-width:100%;display:block}
 a{color:inherit}
 button{font:inherit;color:inherit}
 .g{padding-inline:max(16px,env(safe-area-inset-left,0px))}
 .wrap{max-width:1320px;margin-inline:auto}
-.hl{font-family:var(--hl);font-weight:600;text-transform:uppercase;letter-spacing:.01em;line-height:1.05;margin:0}
+.hl{font-family:var(--hl);font-weight:700;text-transform:uppercase;letter-spacing:.01em;line-height:1.05;margin:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border:2px solid var(--navy);background:var(--navy);color:#fff;text-decoration:none;font-weight:600;font-size:15px;cursor:pointer;transition:background .2s,color .2s}
 .btn:hover{background:var(--navy2);border-color:var(--navy2)}
 .btn.w{background:#fff;color:var(--navy);border-color:#fff}
@@ -47,7 +47,7 @@ header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid 
 .hbar{display:flex;align-items:center;gap:28px;min-height:72px}
 .logo img{height:34px;width:auto}
 .nav{display:flex;gap:26px;flex:1}
-.nav a{font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.03em;text-decoration:none;padding:24px 0;border-bottom:3px solid transparent}
+.nav a{font-family:var(--hl);font-weight:500;font-size:16px;text-transform:uppercase;letter-spacing:.02em;text-decoration:none;padding:24px 0;border-bottom:3px solid transparent}
 .nav a:hover{border-color:var(--navy)}
 .search{display:flex;align-items:center;border:1px solid #c9cfdc;height:42px;width:240px;padding:0 10px;gap:8px;color:var(--mute);text-decoration:none;font-size:14px}
 .ic{display:flex;gap:6px;align-items:center}
@@ -57,15 +57,19 @@ header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid 
 #menuBtn{display:none}
 .drawer{position:fixed;inset:0;z-index:60;background:rgba(26,31,51,.5)}
 .drawer nav{background:#fff;width:min(340px,86vw);height:100%;padding:18px 20px;display:flex;flex-direction:column;overflow:auto}
-.drawer nav a{padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:600;text-transform:uppercase;font-size:15px}
+.drawer nav a{padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;font-family:var(--hl);font-weight:500;font-size:17px!important;text-transform:uppercase;font-size:15px}
 
+/* language switch */
+.lang{display:flex;border:1.5px solid var(--navy);height:34px;margin-right:4px}
+.lang button{border:0;background:#fff;color:var(--navy);font:600 13px var(--hl);letter-spacing:.04em;padding:0 10px;cursor:pointer;min-width:40px}
+.lang button[aria-pressed=true]{background:var(--navy);color:#fff}
 /* promo band */
 .promo{background:var(--navy2);color:#fff}
 .promo .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding-block:22px}
 .promo .l{font-family:var(--hl);font-size:26px;text-transform:uppercase;display:flex;align-items:center;gap:14px}
 .promo .l svg{width:40px;height:40px;stroke:#fff;fill:none;stroke-width:1.4;flex:none}
 .promo .c{text-align:center}
-.promo .big{font-family:var(--hl);font-weight:600;font-size:clamp(40px,5vw,62px);line-height:1}
+.promo .big{font-family:var(--hl);font-weight:700;font-size:clamp(40px,5vw,62px);line-height:1}
 .promo .c small{display:block;font-size:14px;letter-spacing:.04em;margin-top:4px;opacity:.9}
 .promo .btns{justify-content:flex-end}
 
@@ -228,6 +232,8 @@ dialog::backdrop{background:rgba(26,31,51,.6)}
  .dgal>img{aspect-ratio:4/3}
 }
 @media(max-width:480px){
+ .lang{height:32px}.lang button{min-width:34px;padding:0 6px;font-size:12px}
+ .ic .ibc{display:none}
  .badge{width:92px;height:92px;left:14px;top:14px}.badge b{font-size:22px}.badge small{font-size:12px}
  .card h3{font-size:14px}.card .sub{font-size:12.5px}.card .price{font-size:14px}
  .tag{font-size:10.5px;padding:2px 7px;left:6px;top:6px}
@@ -259,7 +265,8 @@ dialog::backdrop{background:rgba(26,31,51,.6)}
     </nav>
     <a class="search" href="#san-pham" aria-label="Tìm mẫu giày"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/></svg><span>Tìm mẫu giày</span></a>
     <div class="ic">
-      <a class="ib" href="#lien-he" aria-label="Liên hệ"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a>
+      <div class="lang nolang" role="group" aria-label="Ngôn ngữ / Language"><button type="button" data-l="vi" aria-pressed="true">VI</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+      <a class="ib ibc" href="#lien-he" aria-label="Liên hệ"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a>
       <a class="ib" href="#lien-he" aria-label="Giỏ hàng"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg><span class="cartn" id="cartN">0</span></a>
     </div>
   </div>
@@ -502,6 +509,84 @@ lb.addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[
 <script>{const f=document.getElementById('hop3d'),im=document.getElementById('hopImg'),bs=document.querySelectorAll('.hopthumbs button');bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));if(b.dataset['3d']){im.hidden=true;f.hidden=false}else{im.src=b.dataset.src;im.alt='Hộp giày Cleric, '+b.getAttribute('aria-label');f.hidden=true;im.hidden=false}})}</script>
 
 
+
+<script>
+{
+// Song ngữ Việt / Anh. Muốn sửa câu tiếng Anh: sửa trong bảng D bên dưới (bên trái là tiếng Việt đang có trên web, bên phải là tiếng Anh).
+const D={
+"FULL BOX CLERIC CHO MỌI ĐƠN · NHẬN BÁN LẺ VÀ BÁN SỈ":"FULL CLERIC BOX WITH EVERY ORDER · RETAIL AND WHOLESALE",
+"Hotline / Zalo: Dung":"Hotline / Zalo: Dung","Giờ mở cửa: cả tuần, cả ngày":"Open every day, all day","Tìm cửa hàng":"Store locator",
+"Giày nữ":"Women's","Giày nam":"Men's","Mới về":"New in","Kho ảnh":"Gallery","Hộp quà":"Gift box","Cửa hàng":"Store",
+"Tìm mẫu giày":"Search shoes","Đóng ×":"Close ×","Liên hệ và đặt hàng":"Contact and order",
+"Giá sỉ tốt":"Great wholesale prices","TỪ 195.000Đ":"FROM 195,000 VND","GIÀY DA NỮ, NAM · FULL BOX CLERIC":"WOMEN'S & MEN'S LEATHER SHOES · FULL CLERIC BOX",
+"Giá sỉ":"Wholesale","Sỉ":"Wholesale","Bước đi":"Step out","có phong cách":"in style",
+"Giày da cho nữ và nam: búp bê da bóng mềm êm, giày tây da thật phối khoá. Mỗi đôi được đóng trong hộp Cleric, nhận bán lẻ và bán sỉ.":"Leather shoes for women and men: soft patent ballet flats and genuine leather buckle dress shoes. Every pair comes in a Cleric box, sold retail and wholesale.",
+"Xem sản phẩm":"Shop now","Nhắn Zalo Dung":"Message Dung on Zalo","Mới về tại Cleric":"New in at Cleric",
+"Búp bê da bóng":"Patent ballet flats","Giày tây nam phối khoá":"Men's buckle dress shoes","Giày lười da hạt":"Pebble leather loafers",
+"Hộp giày Cleric":"The Cleric box","Món quà":"A gift","trọn vẹn":"done right",
+"Hộp cứng nắp trắng, thân xanh navy, nhãn ghi sẵn mã, màu và size. Có sẵn trong mọi đơn, không tính thêm phí. Xoay thử hộp 3D ngay trên web.":"A rigid box with a white lid and navy base, labelled with code, colour and size. Included with every order at no extra cost. Spin the 3D box right here.",
+"Xem hộp 3D":"See the 3D box","Mua theo danh mục":"Shop by category",
+"Giày búp bê nữ":"Women's ballet flats","Giày tây nam":"Men's dress shoes","Giày lười nam":"Men's loafers","Hộp quà Cleric":"Cleric gift box","Kho ảnh mới về":"New-in gallery",
+"Sản phẩm":"Products","Bấm vào một mẫu để xem thêm ảnh, chi tiết và đặt hàng.":"Tap a style for more photos, details and ordering.",
+"Tất cả":"All","Nữ":"Women","Nam":"Men",
+"Búp bê da bóng Cleric":"Cleric patent ballet flats","Giày tây Cleric nam phối khoá":"Cleric men's buckle dress shoes","Giày lười Cleric da hạt":"Cleric pebble leather loafers",
+"(giá sỉ)":"(wholesale)","Đặt trước":"Pre-order","Liên hệ":"Contact us",
+"Ảnh chụp thật từ lô hàng. Giá đang hiển thị là giá sỉ; giá lẻ sẽ cập nhật sau.":"Real photos from our stock. Prices shown are wholesale; retail prices coming soon.",
+"Kho ảnh hàng mới về":"New-in gallery","Ảnh thật từ các lô hàng gần đây. Bấm vào ảnh để xem lớn, rồi nhắn Zalo hỏi giá, size.":"Real photos from recent stock. Tap a photo to enlarge, then message us on Zalo for price and size.",
+"Xem thêm ảnh":"Load more photos","Xoay hộp":"Spin box","Góc 3/4 trước":"3/4 front","Góc 3/4 sau":"3/4 back","Nắp trên":"Top lid","Mặt dài":"Long side","Mặt ngắn":"Short side","Đáy hộp":"Bottom","Mở nắp":"Lid open","Góc thấp":"Low angle",
+"Xem ảnh ghép tất cả các góc ›":"See all angles in one image ›","Mở hộp là thấy được nâng niu":"Open the box, feel the care",
+"Mỗi đôi giày Cleric đến tay bạn trong chiếc hộp nắp trắng, thân xanh navy. Mặt hông có nhãn ghi sẵn mã, màu và size, nhìn là biết đôi nào, khỏi mở từng hộp. Tự mang cũng sang, mang tặng cũng trọn vẹn.":"Every pair of Cleric shoes arrives in a white-lid, navy box. The side label shows code, colour and size, so you know which pair it is without opening it. Smart to keep, perfect to give.",
+"Hộp cứng 32 × 22 × 13 cm, giữ dáng giày khi cất tủ":"Rigid 32 × 22 × 13 cm box keeps shoes in shape","Logo Cleric trên nắp, dòng Step With Style chạy quanh viền":"Cleric logo on the lid, Step With Style around the edge","Nhãn CLERIC ở mặt hông: CODE, COLOR, SIZE (EU)":"CLERIC side label: CODE, COLOR, SIZE (EU)","Có sẵn trong mọi đơn, không tính thêm phí":"Included with every order at no extra cost","Bấm 3D để tự xoay hộp, mở nắp, xem đáy hộp":"Tap 3D to spin the box, open the lid and see the bottom",
+"Cửa hàng Cleric":"Cleric store","Địa chỉ":"Address","cần bổ sung":"coming soon","Hotline / Zalo":"Hotline / Zalo","số cần bổ sung":"number coming soon",
+"Trên Zalo, tìm \"Dung\" hoặc nhóm \"Dung Dova Chào Sỉ - Giày\".":"On Zalo, search \"Dung\" or the group \"Dung Dova Chào Sỉ - Giày\".",
+"Giờ mở cửa":"Opening hours","Thứ Hai đến Chủ Nhật":"Monday to Sunday","Mở cửa cả ngày":"Open all day","Ngày lễ, Tết":"Public holidays, Tet","Vẫn mở cửa":"Open",
+"Gọi ngay":"Call now","Đặt hàng hoặc hỏi mẫu":"Order or ask about a style","Để lại tên và số điện thoại, Cleric sẽ liên hệ tư vấn mẫu, màu, size và báo giá sỉ.":"Leave your name and phone number and Cleric will contact you about styles, colours, sizes and wholesale prices.",
+"Họ tên":"Full name","Số điện thoại":"Phone number","Mẫu quan tâm":"Style","Mẫu khác / hỏi giá sỉ":"Other style / wholesale enquiry","Ghi chú (màu, địa chỉ giao, mua sỉ hay lẻ)":"Notes (colour, delivery address, retail or wholesale)","Gửi yêu cầu":"Send request",
+"Tư vấn size":"Size advice","Nữ 35 đến 38, nam 39 đến 44":"Women 35 to 38, men 39 to 44","Full box cho mọi đơn":"Full box with every order","Bán sỉ":"Wholesale","Xuất hoá đơn cho khách sỉ":"VAT invoices for wholesale","Nhắn Zalo hoặc gửi form":"Zalo us or use the form",
+"Giày da nữ và nam, full box Cleric. Step With Style.":"Women's and men's leather shoes, full Cleric box. Step With Style.","Dịch vụ":"Services","Đặt hàng":"Order","Câu chuyện hộp Cleric":"The Cleric box story","Nhận tin mẫu mới":"New arrivals by email","Đăng ký":"Sign up","Việt Nam":"Vietnam",
+"Phiên bản cao cấp từ da tới đế, mềm dẻo, êm ngay từ lần đi đầu":"Premium leather from upper to sole, soft and comfortable from the first wear","Mũi vuông, nơ vải phối khoá kim loại":"Square toe, fabric bow with metal buckle","Size 35 đến 38":"Sizes 35 to 38","Full box Cleric":"Full Cleric box",
+"Thêm vào giỏ":"Add to bag","Đặt mẫu này":"Order this style","Chất liệu 100% da thật":"100% genuine leather","Lót có lớp đệm êm, thoải mái cho chân":"Cushioned lining for all-day comfort","Đế cao su chống trơn trượt, hợp đi lại nhiều":"Non-slip rubber sole, made for walking","Size 39 đến 44, thùng 12 đôi":"Sizes 39 to 44, cartons of 12 pairs","Hàng trả sau 7 đến 10 ngày, xuất hoá đơn cho khách sỉ":"Ships in 7 to 10 days, VAT invoices for wholesale",
+"Mặt da hạt đen, quai ngang và gót phối da nâu":"Black pebble leather upper, brown leather strap and heel","Đường chỉ nổi quanh mũi giày":"Raised stitching around the toe","Đế cao su đen":"Black rubber sole",
+"Mở menu":"Open menu","Cleric trang chủ":"Cleric home","Danh mục":"Categories","Giỏ hàng":"Bag","Giới thiệu":"Introduction","Lùi":"Back","Tiếp":"Next","Lọc theo loại":"Filter by type","Hộp giày Cleric 3D, kéo để xoay":"Cleric 3D box, drag to rotate","Chọn góc xem hộp":"Choose a box angle","Email của bạn":"Your email","Chi tiết sản phẩm":"Product details","Đóng":"Close","Ảnh trước":"Previous photo","Ảnh sau":"Next photo","Xem ảnh lớn":"View large photo","Giới thiệu chung":"About",
+"Giày búp bê da bóng Cleric màu kem đặt trên hộp Cleric":"Cream Cleric patent ballet flat on a Cleric box","Búp bê da bóng Cleric màu đen trong hộp":"Black Cleric patent ballet flats in the box","Giày lười Cleric da hạt đen phối nâu":"Cleric black pebble leather loafers with brown","Hộp giày Cleric nắp trắng thân xanh navy có nhãn CODE, COLOR, SIZE":"Cleric shoe box, white lid, navy base, CODE COLOR SIZE label",
+"Vui lòng nhập họ tên và số điện thoại.":"Please enter your name and phone number.","Bản xem thử: chưa nối với hệ thống email.":"Preview: not yet connected to email."
+};
+const C={"Kem":"Cream","Đen":"Black","Đen, nâu":"Black, brown","Đen phối nâu":"Black with brown"};
+const tc=c=>C[c]||c;
+const SUB={"Da bóng mềm, nơ khoá kim loại":"Soft patent leather, metal buckle bow","100% da thật, đế cao su chống trơn":"100% genuine leather, non-slip rubber sole","Da hạt, quai ngang phối màu, đế cao su":"Pebble leather, contrast strap, rubber sole"};
+const R=[
+ [/^(\d+)\.(\d{3})đ$/,(m,a,b)=>`${a},${b} VND`],
+ [/^Màu (.+?) · (.+)$/,(m,a,b)=>`${tc(a)} · ${SUB[b]||b}`],
+ [/^Màu (.+)$/,(m,a)=>`Colour: ${tc(a)}`],
+ [/^Đang xem (\d+) \/ (\d+) ảnh$/,(m,a,b)=>`Showing ${a} of ${b} photos`],
+ [/^Ảnh hàng mới về số (\d+)$/,(m,a)=>`New-in photo ${a}`],
+ [/^Xem ảnh (\d+)$/,(m,a)=>`View photo ${a}`],
+ [/^Ảnh (\d+)$/,(m,a)=>`Photo ${a}`],
+ [/^(.+) \((.+)\)$/,(m,a,b)=>D[a]?`${D[a]} (${tc(b)})`:null],
+ [/^(.+) màu (.+)$/,(m,a,b)=>D[a]?`${D[a]}, ${tc(b)}`:null],
+ [/^Đã thêm (.+) \((.+)\)$/,(m,a,b)=>`Added ${D[a]||a} (${tc(b)})`],
+ [/^Hộp giày Cleric, (.+)$/,(m,a)=>`Cleric box, ${D[a]||a}`],
+ [/^Cảm ơn (.+?)\. Đã ghi nhận yêu cầu mẫu "(.+)", size (\d+)\. \(Bản xem thử.*$/s,(m,a,b,c)=>`Thank you ${a}. We noted your request for "${tr(b)}", size ${c}. (Preview: this form is not yet connected to email or Zalo, so the request was not sent.)`],
+ [/^Dung ·$/,()=> 'Dung ·']
+];
+function tr(s){if(D[s]!==undefined)return D[s];for(const [re,f] of R){const m=s.match(re);if(m){const v=f(...m);if(v!=null)return v}}return null}
+let lang='vi';try{lang=localStorage.getItem('cleric-lang')||'vi'}catch(e){}
+const orig=new WeakMap(),mine=new WeakMap(),ATTR=['alt','placeholder','aria-label','title'];let busy=false;
+function doNode(n){const p=n.parentElement;if(!p||p.closest('script,style,.nolang'))return;
+ if(!orig.has(n))orig.set(n,n.nodeValue);const o=orig.get(n),t=o.trim();if(!t)return;
+ const v=lang==='en'?tr(t):null;const want=v==null?o:o.replace(t,v);if(n.nodeValue!==want){n.nodeValue=want}mine.set(n,want)}
+function doEl(e){for(const a of ATTR){if(!e.hasAttribute(a))continue;const k='data-vi-'+a;if(!e.hasAttribute(k))e.setAttribute(k,e.getAttribute(a));const o=e.getAttribute(k);const v=lang==='en'?tr(o.trim()):null;const w=v==null?o:v;e.setAttribute(a,w);e.setAttribute('data-set-'+a,w)}}
+function walk(root){busy=true;if(root.nodeType===3)doNode(root);else{if(root.nodeType===1)doEl(root);const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let n;while(n=w.nextNode()){n.nodeType===3?doNode(n):doEl(n)}}busy=false}
+new MutationObserver(ms=>{if(busy)return;for(const m of ms){if(m.type==='characterData'){const n=m.target;if(mine.get(n)===n.nodeValue)continue;orig.set(n,n.nodeValue);walk(n)}else if(m.type==='attributes'){const a=m.attributeName;if(ATTR.includes(a)){if(m.target.getAttribute('data-set-'+a)===m.target.getAttribute(a))continue;m.target.setAttribute('data-vi-'+a,m.target.getAttribute(a));busy=true;doEl(m.target);busy=false}}else m.addedNodes.forEach(walk)}}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTR});
+function set(l){lang=l;try{localStorage.setItem('cleric-lang',l)}catch(e){}document.documentElement.lang=l;walk(document.body);
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+ const f=document.getElementById('hop3d');try{f&&f.contentWindow&&f.contentWindow.setLang&&f.contentWindow.setLang(l)}catch(e){}}
+window.clericLang=()=>lang;
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>set(b.dataset.l)));
+const f=document.getElementById('hop3d');if(f)f.addEventListener('load',()=>{try{f.contentWindow.setLang(lang)}catch(e){}});
+set(lang);
+}
+</script>
 
 </body>
 </html>

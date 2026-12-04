@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hộp giày Cleric 3D</title>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--ink:#1d2547;--navy:#2f3d6e;--soft:#dfe3ee}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
-body{background:#fff;color:var(--ink);font:15px/1.5 "Be Vietnam Pro",system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+body{background:#fff;color:var(--ink);font:15px/1.5 Montserrat,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
 .ctrl{display:flex;flex:none;flex-wrap:wrap;gap:6px;justify-content:center;padding:8px}
 @media(max-width:480px){.ctrl{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.ctrl::-webkit-scrollbar{display:none}.ctrl button{flex:none;min-height:36px;padding:0 10px;font-size:13px}}
-button{font:500 14px "Be Vietnam Pro",system-ui,sans-serif;min-height:40px;padding:0 14px;border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+button{font:500 14px Montserrat,system-ui,sans-serif;min-height:40px;padding:0 14px;border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
 button:hover{background:#eef4fb}
 button[aria-pressed=true],button.main{background:var(--navy);color:#fff}
 button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
@@ -27,7 +27,7 @@ button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 </style></head><body>
 <div id="stage" aria-label="Hộp giày Cleric 3D, kéo để xoay">
   <div id="view"><div id="world"></div></div>
-  <div class="hint">Kéo để xoay · cuộn để phóng to</div>
+  <div class="hint" id="hint">Kéo để xoay · cuộn để phóng to</div>
 </div>
 <div class="ctrl" id="views">
   <button id="lidBtn" class="main" type="button">Mở nắp</button>
@@ -76,7 +76,11 @@ const H=a=>`translateY(${-25*S}px) translateZ(${-112.1*S}px) rotateX(${a}deg) tr
 const CLOSED=H(0),OPEN=H(100);
 let open=false;lid.style.transform=CLOSED;
 const lidBtn=document.getElementById('lidBtn');
-lidBtn.onclick=()=>{open=!open;lid.style.transform=open?OPEN:CLOSED;lidBtn.textContent=open?'Đóng nắp':'Mở nắp'};
+const lidTxt=()=>{const v=open?'Đóng nắp':'Mở nắp';lidBtn.dataset.vi=v;lidBtn.textContent=window.__L==='en'?(open?'Close lid':'Open lid'):v};
+lidBtn.onclick=()=>{open=!open;lid.style.transform=open?OPEN:CLOSED;lidTxt()};
+window.setLang=function(l){const E={'Mở nắp':'Open lid','Đóng nắp':'Close lid','Tự xoay':'Auto spin','Góc trước':'Front angle','Nắp trên':'Top lid','Mặt ngắn':'Short side','Đáy hộp':'Bottom','Kéo để xoay · cuộn để phóng to':'Drag to rotate · scroll to zoom'};
+ window.__L=l;document.documentElement.lang=l;document.querySelectorAll('button,#hint').forEach(b=>{if(!b.dataset.vi)b.dataset.vi=b.textContent;b.textContent=l==='en'?(E[b.dataset.vi]||b.dataset.vi):b.dataset.vi})};
+
 let rx=-22,ry=-32,zoom=1,fit=1,spin=false,anim=null;
 function fitScale(){const w=stage.clientWidth,h=stage.clientHeight;fit=Math.min(w/(600*S),h/(540*S))}
 function render(){world.style.transform=`scale(${(fit*zoom).toFixed(3)}) rotateX(${rx}deg) rotateY(${ry}deg)`}
@@ -102,12 +106,13 @@ function goTo(tx,ty){
   anim=requestAnimationFrame(step);
 }
 document.getElementById('views').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;const [a,c]=b.dataset.v.split(',').map(Number);
-  if(a>30&&open){open=false;lid.style.transform=CLOSED;lidBtn.textContent='Mở nắp'}goTo(a,c)});
+  if(a>30&&open){open=false;lid.style.transform=CLOSED;lidTxt()}goTo(a,c)});
 const spinBtn=document.getElementById('spinBtn');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function spinLoop(){if(!spin)return;ry+=.25;render();requestAnimationFrame(spinLoop)}
 spinBtn.onclick=()=>{spin=!spin;spinBtn.setAttribute('aria-pressed',spin);if(spin&&!reduce)spinLoop()};
 fitScale();render();
+try{const l=localStorage.getItem('cleric-lang');if(l)setLang(l)}catch(e){}
 }
 </script>
 </body></html>
