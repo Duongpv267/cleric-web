@@ -112,7 +112,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function spinLoop(){if(!spin)return;ry+=.25;render();requestAnimationFrame(spinLoop)}
 spinBtn.onclick=()=>{spin=!spin;spinBtn.setAttribute('aria-pressed',spin);if(spin&&!reduce)spinLoop()};
 fitScale();render();
-try{const l=localStorage.getItem('cleric-lang');if(l)setLang(l)}catch(e){}
+let l='en';try{l=localStorage.getItem('cleric-lang')||'en'}catch(e){}setLang(l);
 }
 </script>
 </body></html>
