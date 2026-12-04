@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hộp giày Cleric 3D</title>
+<style>
+:root{color-scheme:light;--ink:#1d2547;--navy:#2f3d6e;--soft:#dfe3ee}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:#fff;color:var(--ink);font:15px/1.5 Jost,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px}
+button{font:500 14px Jost,system-ui,sans-serif;min-height:40px;padding:0 14px;border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+button:hover{background:#eef4fb}
+button[aria-pressed=true],button.main{background:var(--navy);color:#fff}
+button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+#stage{position:relative;flex:1;min-height:280px;overflow:hidden;touch-action:none;cursor:grab;background:radial-gradient(ellipse at 50% 45%,#fbfcfe 0%,#eef4fb 60%,#dbe8f6 100%)}
+#stage:active{cursor:grabbing}
+#view{position:absolute;inset:0;perspective:2600px;perspective-origin:50% 42%}
+#world{position:absolute;left:50%;top:60%;transform-style:preserve-3d}
+.g{position:absolute;transform-style:preserve-3d}
+.f{position:absolute;backface-visibility:hidden;background-size:100% 100%}
+.in{background:#efede8}
+#lid{transition:transform .9s cubic-bezier(.5,.1,.2,1)}
+.shadow{position:absolute;border-radius:50%;background:rgba(25,32,70,.38);filter:blur(34px)}
+.hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);font-size:13px;color:#56608a;background:rgba(255,255,255,.8);padding:4px 12px;white-space:nowrap;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#lid{transition:none}}
+</style></head><body>
+<div id="stage" aria-label="Hộp giày Cleric 3D, kéo để xoay">
+  <div id="view"><div id="world"></div></div>
+  <div class="hint">Kéo để xoay · cuộn để phóng to</div>
+</div>
+<div class="ctrl" id="views">
+  <button id="lidBtn" class="main" type="button">Mở nắp</button>
+  <button id="spinBtn" type="button" aria-pressed="false">Tự xoay</button>
+  <button type="button" data-v="-22,-32">Góc trước</button>
+  <button type="button" data-v="-88,0">Nắp trên</button>
+  <button type="button" data-v="-4,-90">Mặt ngắn</button>
+  <button type="button" data-v="62,-18">Đáy hộp</button>
+</div>
+<script>
+{
+const S=1.4;
+const world=document.getElementById('world');
+const stage=document.getElementById('stage');
+const T=n=>'tex/'+n+'.jpg';
+function grp(parent,tf){const g=document.createElement('div');g.className='g';g.style.transform=tf||'';parent.appendChild(g);return g}
+function face(g,w,h,tf,img,shade,inner){
+  const d=document.createElement('div');d.className='f'+(inner?' in':'');
+  d.style.width=w*S+'px';d.style.height=h*S+'px';d.style.left=-w*S/2+'px';d.style.top=-h*S/2+'px';
+  d.style.transform=tf;if(img)d.style.backgroundImage='url('+img+')';
+  d.style.filter='brightness('+shade+')';g.appendChild(d);
+}
+function box(g,X,Y,Z,t,open){
+  const z=Z/2*S,x=X/2*S,y=Y/2*S;
+  face(g,X,Y,`translateZ(${z}px)`,t.front,.93);
+  face(g,X,Y,`rotateY(180deg) translateZ(${z}px)`,t.back,.82);
+  face(g,Z,Y,`rotateY(90deg) translateZ(${x}px)`,t.right,.8);
+  face(g,Z,Y,`rotateY(-90deg) translateZ(${x}px)`,t.left,.86);
+  if(open!=='top')face(g,X,Z,`rotateX(90deg) translateZ(${y}px)`,t.top,1.02);
+  if(open!=='bottom')face(g,X,Z,`rotateX(-90deg) translateZ(${y}px)`,t.bottom,.98);
+  face(g,X,Y,`translateZ(${z}px) rotateY(180deg)`,null,.9,1);
+  face(g,X,Y,`rotateY(180deg) translateZ(${z}px) rotateY(180deg)`,null,.97,1);
+  face(g,Z,Y,`rotateY(90deg) translateZ(${x}px) rotateY(180deg)`,null,.88,1);
+  face(g,Z,Y,`rotateY(-90deg) translateZ(${x}px) rotateY(180deg)`,null,.92,1);
+  if(open==='top')face(g,X,Z,`rotateX(-90deg) translateZ(${y}px) rotateX(180deg)`,null,.95,1);
+  if(open==='bottom')face(g,X,Z,`rotateX(90deg) translateZ(${y}px) rotateX(180deg)`,null,.85,1);
+}
+const sg=grp(world,`translateY(${66*S}px) rotateX(90deg)`);
+const sh=document.createElement('div');sh.className='shadow';
+sh.style.cssText+=`;width:${380*S}px;height:${270*S}px;left:${-190*S}px;top:${-135*S}px`;sg.appendChild(sh);
+const base=grp(world,'');
+box(base,320,130,220,{front:T('base_front'),back:T('base_back'),left:T('base_left'),right:T('base_right'),bottom:T('base_bottom')},'top');
+const lid=grp(world,'');lid.id='lid';
+box(lid,324.2,40.2,224.2,{front:T('lid_front'),back:T('lid_back'),left:T('lid_left'),right:T('lid_right'),top:T('lid_top')},'bottom');
+const CLOSED=`translateY(${-45*S}px)`;
+const OPEN=`translateY(${-112*S}px) translateZ(${-205*S}px) rotateX(-68deg)`;
+let open=false;lid.style.transform=CLOSED;
+const lidBtn=document.getElementById('lidBtn');
+lidBtn.onclick=()=>{open=!open;lid.style.transform=open?OPEN:CLOSED;lidBtn.textContent=open?'Đóng nắp':'Mở nắp'};
+let rx=-22,ry=-32,zoom=1,fit=1,spin=false,anim=null;
+function fitScale(){const w=stage.clientWidth,h=stage.clientHeight;fit=Math.min(w/(480*S),h/(380*S))}
+function render(){world.style.transform=`scale(${(fit*zoom).toFixed(3)}) rotateX(${rx}deg) rotateY(${ry}deg)`}
+new ResizeObserver(()=>{fitScale();render()}).observe(stage);
+let drag=null;const pts=new Map();
+stage.addEventListener('pointerdown',e=>{stage.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);drag={x:e.clientX,y:e.clientY,rx,ry};stopAnim();});
+stage.addEventListener('pointermove',e=>{
+  if(!pts.has(e.pointerId))return;
+  const prev=pts.get(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pts.size===2){const [a,b]=[...pts.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);
+    const others=[...pts.entries()].filter(([k])=>k!==e.pointerId)[0][1];const d0=Math.hypot(prev[0]-others[0],prev[1]-others[1]);
+    if(d0>0){zoom=Math.min(2.2,Math.max(.6,zoom*d/d0));render()}return}
+  if(!drag)return;
+  ry=drag.ry+(e.clientX-drag.x)*.4;rx=Math.max(-89,Math.min(89,drag.rx-(e.clientY-drag.y)*.35));render();
+});
+const up=e=>{pts.delete(e.pointerId);if(pts.size===0)drag=null};
+stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+stage.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.min(2.2,Math.max(.6,zoom*(e.deltaY<0?1.08:.93)));render()},{passive:false});
+function stopAnim(){if(anim)cancelAnimationFrame(anim);anim=null}
+function goTo(tx,ty){
+  stopAnim();const sx=rx,sy=ry;let d=((ty-sy)%360+540)%360-180;const t0=performance.now();
+  const step=t=>{const k=Math.min(1,(t-t0)/700),e=k<.5?2*k*k:1-(-2*k+2)**2/2;rx=sx+(tx-sx)*e;ry=sy+d*e;render();if(k<1)anim=requestAnimationFrame(step);else anim=null};
+  anim=requestAnimationFrame(step);
+}
+document.getElementById('views').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;const [a,c]=b.dataset.v.split(',').map(Number);
+  if(a>30&&open){open=false;lid.style.transform=CLOSED;lidBtn.textContent='Mở nắp'}goTo(a,c)});
+const spinBtn=document.getElementById('spinBtn');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function spinLoop(){if(!spin)return;ry+=.25;render();requestAnimationFrame(spinLoop)}
+spinBtn.onclick=()=>{spin=!spin;spinBtn.setAttribute('aria-pressed',spin);if(spin&&!reduce)spinLoop()};
+fitScale();render();
+}
+</script>
+</body></html>

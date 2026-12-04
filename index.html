@@ -158,12 +158,21 @@ dialog::backdrop{background:rgba(29,37,65,.55)}
 #lb .pv{left:10px}#lb .nx{right:10px}
 #lb .cap{color:#d3daee;text-align:center;font-size:14px;padding:10px}
 @media(max-width:480px){.kho{columns:2;column-gap:8px}.kho button{margin-bottom:8px}}
-.hopgal{display:grid;gap:12px;justify-self:center;width:min(100%,600px)}
-.hopmain{width:100%;height:auto;display:block;background:#fff;border-radius:4px;box-shadow:0 24px 40px -20px rgba(47,61,110,.35)}
-.hopthumbs{display:flex;gap:10px}
-.hopthumbs button{width:84px;padding:0;border:2px solid transparent;background:#fff;cursor:pointer}
-.hopthumbs button[aria-pressed=true]{border-color:var(--navy)}
-.hopthumbs img{display:block;width:100%;height:auto}
+.hopgal{display:grid;gap:12px;width:100%}
+.hopview{position:relative;aspect-ratio:4/3.4;background:#fff;box-shadow:0 24px 40px -20px rgba(47,61,110,.35)}
+.hopview iframe,.hopview img{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.hopview img{object-fit:contain;background:#fff}
+.hopview img[hidden],.hopview iframe[hidden]{display:none}
+.hopthumbs{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px}
+.hopthumbs button{padding:0 0 4px;border:2px solid transparent;background:#fff;cursor:pointer;display:grid;gap:2px;text-align:center;color:var(--mute)}
+.hopthumbs button[aria-pressed=true]{border-color:var(--navy);color:var(--navy)}
+.hopthumbs img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.hopthumbs small{font-size:11px;line-height:1.2;padding:0 2px}
+.hopthumbs .t3d span{display:grid;place-items:center;aspect-ratio:4/3;background:var(--navy);color:#fff;font-size:18px;letter-spacing:.06em}
+.hopall{color:var(--navy);font-size:15px;justify-self:start}
+@media(max-width:760px){.hopthumbs{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.hopwide{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important}
+@media(max-width:760px){.hopwide{grid-template-columns:minmax(0,1fr)!important}}
 </style>
 
 <div class="topbar g">STEP WITH STYLE</div>
@@ -260,9 +269,14 @@ dialog::backdrop{background:rgba(29,37,65,.55)}
   </section>
 
   <section class="boxband g" id="hop-qua">
-    <div class="wrap boxgrid">
-      <div class="hopgal"><img class="hopmain" id="hopMain" src="img/hop-a.jpg" width="1055" height="880" alt="Hộp giày Cleric mới: nắp trắng logo Cleric, thân xanh navy có nhãn CODE, COLOR, SIZE" loading="lazy"><div class="hopthumbs"><button type="button" aria-pressed="true" data-src="img/hop-a.jpg" aria-label="Xem góc nhãn thông tin"><img src="img/hop-a.jpg" alt=""></button><button type="button" aria-pressed="false" data-src="img/hop-b.jpg" aria-label="Xem góc mặt hông"><img src="img/hop-b.jpg" alt=""></button></div></div>
+    <div class="wrap boxgrid hopwide">
+      <div class="hopgal">
+        <div class="hopview"><iframe id="hop3d" src="hop-3d.html" title="Hộp giày Cleric 3D, kéo để xoay" loading="lazy"></iframe><img id="hopImg" alt="" hidden></div>
+        <div class="hopthumbs" role="group" aria-label="Chọn góc xem hộp"><button type="button" aria-pressed="true" data-3d="1" class="t3d"><span>3D</span><small>Xoay hộp</small></button><button type="button" aria-pressed="false" data-src="img/goc/cleric-1-goc-34-truoc.jpg" aria-label="Góc 3/4 trước"><img src="img/goc/cleric-1-goc-34-truoc.jpg" alt="" loading="lazy"><small>Góc 3/4 trước</small></button><button type="button" aria-pressed="false" data-src="img/goc/cleric-2-goc-34-sau.jpg" aria-label="Góc 3/4 sau"><img src="img/goc/cleric-2-goc-34-sau.jpg" alt="" loading="lazy"><small>Góc 3/4 sau</small></button><button type="button" aria-pressed="false" data-src="img/goc/cleric-3-nap-tren.jpg" aria-label="Nắp trên"><img src="img/goc/cleric-3-nap-tren.jpg" alt="" loading="lazy"><small>Nắp trên</small></button><button type="button" aria-pressed="false" data-src="img/goc/cleric-4-mat-dai.jpg" aria-label="Mặt dài"><img src="img/goc/cleric-4-mat-dai.jpg" alt="" loading="lazy"><small>Mặt dài</small></button><button type="button" aria-pressed="false" data-src="img/goc/cleric-5-mat-ngan.jpg" aria-label="Mặt ngắn"><img src="img/goc/cleric-5-mat-ngan.jpg" alt="" loading="lazy"><small>Mặt ngắn</small></button><button type="button" aria-pressed="false" data-src="img/goc/cleric-6-day-hop.jpg" aria-label="Đáy hộp"><img src="img/goc/cleric-6-day-hop.jpg" alt="" loading="lazy"><small>Đáy hộp</small></button><button type="button" aria-pressed="false" data-src="img/goc/cleric-7-mo-nap.jpg" aria-label="Mở nắp"><img src="img/goc/cleric-7-mo-nap.jpg" alt="" loading="lazy"><small>Mở nắp</small></button><button type="button" aria-pressed="false" data-src="img/goc/cleric-8-goc-thap.jpg" aria-label="Góc thấp"><img src="img/goc/cleric-8-goc-thap.jpg" alt="" loading="lazy"><small>Góc thấp</small></button></div>
+        <a class="hopall" href="img/goc/tat-ca-goc.jpg" target="_blank" rel="noopener">Xem ảnh ghép tất cả các góc ›</a>
+      </div>
       <div>
+        <p style="margin:0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)">Hộp giày Cleric</p>
         <h2>Mở hộp là thấy được nâng niu</h2>
         <p>Mỗi đôi giày Cleric đến tay bạn trong chiếc hộp nắp trắng, thân xanh navy. Mặt hông có nhãn ghi sẵn mã, màu và size, nhìn là biết đôi nào, khỏi mở từng hộp. Tự mang cũng sang, mang tặng cũng trọn vẹn.</p>
         <ul>
@@ -270,6 +284,7 @@ dialog::backdrop{background:rgba(29,37,65,.55)}
           <li>Logo Cleric trên nắp, dòng Step With Style chạy quanh viền</li>
           <li>Nhãn CLERIC ở mặt hông: CODE, COLOR, SIZE (EU)</li>
           <li>Có sẵn trong mọi đơn, không tính thêm phí</li>
+          <li>Bấm 3D để tự xoay hộp, mở nắp, xem đáy hộp</li>
         </ul>
       </div>
     </div>
@@ -393,6 +408,6 @@ let sx=null;lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passi
 lb.addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)open(cur+(d<0?1:-1));sx=null});
 }
 </script>
-<script>{const m=document.getElementById('hopMain');document.querySelectorAll('.hopthumbs button').forEach(b=>b.onclick=()=>{m.src=b.dataset.src;document.querySelectorAll('.hopthumbs button').forEach(x=>x.setAttribute('aria-pressed',x===b))})}</script>
+<script>{const f=document.getElementById('hop3d'),im=document.getElementById('hopImg'),bs=document.querySelectorAll('.hopthumbs button');bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));if(b.dataset['3d']){im.hidden=true;f.hidden=false}else{im.src=b.dataset.src;im.alt='Hộp giày Cleric, '+b.getAttribute('aria-label');f.hidden=true;im.hidden=false}})}</script>
 
 
