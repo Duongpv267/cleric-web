@@ -45,7 +45,11 @@ button{font:inherit;color:inherit}
 /* header */
 header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line)}
 .hbar{display:flex;align-items:center;gap:28px;min-height:72px}
-.logo img{height:34px;width:auto}
+.logo{display:flex;align-items:center;text-decoration:none;color:var(--navy);flex:none}
+.logo img{height:42px;width:auto}
+.tagl{display:grid;border-left:1.5px solid var(--navy);margin-left:12px;padding-left:12px;font-family:var(--hl);line-height:.95;text-transform:uppercase}
+.tagl small{font-size:12px;font-weight:600;letter-spacing:.06em}
+.tagl b{font-size:21px;font-weight:700;letter-spacing:.03em}
 .nav{display:flex;gap:26px;flex:1}
 .nav a{font-family:var(--hl);font-weight:500;font-size:16px;text-transform:uppercase;letter-spacing:.02em;text-decoration:none;padding:24px 0;border-bottom:3px solid transparent}
 .nav a:hover{border-color:var(--navy)}
@@ -183,7 +187,7 @@ footer{border-top:1px solid var(--line)}
 .fcols h4{margin:0 0 14px;font-size:16px;font-weight:600}
 .fcols ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:14px;color:var(--mute)}
 .fcols a{text-decoration:none}.fcols a:hover{color:var(--navy);text-decoration:underline}
-.fcols .flogo img{height:30px;width:auto;margin-bottom:12px}
+.fcols .flogo img{height:38px;width:auto;margin-bottom:12px}
 .fcols .flogo p{margin:0;font-size:14px;color:var(--mute);max-width:30ch}
 .news{display:flex;border:1px solid #c9cfdc}
 .news input{border:0;min-width:0;flex:1}
@@ -215,7 +219,7 @@ dialog::backdrop{background:rgba(26,31,51,.6)}
 @media(max-width:900px){
  .util{display:none}
  .nav{display:none}#menuBtn{display:inline-flex}
- .hbar{gap:8px;min-height:60px}.logo{margin-inline:auto}.logo img{height:26px}
+ .hbar{gap:8px;min-height:60px}.logo{margin-inline:auto}.logo img{height:32px}.tagl{margin-left:8px;padding-left:8px}.tagl small{font-size:9.5px}.tagl b{font-size:16px}
  .search{display:none}
  .promo .wrap{grid-template-columns:1fr;text-align:center;gap:12px;padding-block:18px}
  .promo .l{justify-content:center;font-size:20px}.promo .l svg{width:30px;height:30px}
@@ -243,6 +247,8 @@ dialog::backdrop{background:rgba(26,31,51,.6)}
  .kho{columns:2;column-gap:8px}.kho button{margin-bottom:8px}
  .dlg .body{padding:22px}
 }
+@media(max-width:420px){.logo img{height:26px}.tagl{margin-left:6px;padding-left:6px}.tagl small{font-size:8px}.tagl b{font-size:13px}.ic{flex:none;gap:0}.hbar{gap:4px}#menuBtn{min-width:36px}}
+@media(max-width:350px){.tagl{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -254,7 +260,7 @@ dialog::backdrop{background:rgba(26,31,51,.6)}
 <header class="g">
   <div class="wrap hbar">
     <button class="ib" id="menuBtn" type="button" aria-label="Mở menu"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
-    <a class="logo" href="#top" aria-label="Cleric trang chủ"><img src="img/logo-cleric.png" alt="Cleric" width="718" height="172"></a>
+    <a class="logo" href="#top" aria-label="Cleric trang chủ"><img src="img/logo-cleric-r.png" alt="Cleric" width="718" height="218"><span class="tagl nolang" aria-hidden="true"><small>STEP WITH</small><b>STYLE</b></span></a>
     <nav class="nav" aria-label="Danh mục">
       <a href="#san-pham" data-f="Nữ">Giày nữ</a>
       <a href="#san-pham" data-f="Nam">Giày nam</a>
@@ -418,7 +424,7 @@ dialog::backdrop{background:rgba(26,31,51,.6)}
       <div><i><svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg></i><p style="margin:0"><b>Liên hệ</b><span>Nhắn Zalo hoặc gửi form</span></p></div>
     </div>
     <div class="fcols">
-      <div class="flogo"><img src="img/logo-cleric.png" alt="Cleric"><p>Giày da nữ và nam, full box Cleric. Step With Style.</p></div>
+      <div class="flogo"><img src="img/logo-cleric-r.png" alt="Cleric"><p>Giày da nữ và nam, full box Cleric. Step With Style.</p></div>
       <div><h4>Sản phẩm</h4><ul><li><a href="#san-pham" data-f="Nữ">Giày nữ</a></li><li><a href="#san-pham" data-f="Nam">Giày nam</a></li><li><a href="#moi-ve">Mới về</a></li><li><a href="#kho-anh">Kho ảnh</a></li></ul></div>
       <div><h4>Dịch vụ</h4><ul><li><a href="#lien-he">Tư vấn size</a></li><li><a href="#hop-qua">Hộp quà</a></li><li><a href="#lien-he">Bán sỉ</a></li></ul></div>
       <div><h4>Cleric</h4><ul><li><a href="#cua-hang">Cửa hàng</a></li><li><a href="#lien-he">Đặt hàng</a></li><li><a href="#hop-qua">Câu chuyện hộp Cleric</a></li></ul></div>
