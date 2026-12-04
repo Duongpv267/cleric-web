@@ -1,18 +1,24 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Cleric - giày da nữ và nam, nhận bán lẻ và bán sỉ. Step With Style.">
 <title>Cleric Step With Style</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE hushed luxury store page, modelled on a maison "find a store" page
    IDEA a boutique's store-locator page: centred logo, breadcrumb, store name, gallery beside address and hours, service band, column footer
    PICTURE the store gallery: real Cleric box photos large, with a pager
    COLOUR white ground, ink #1d2541, Cleric navy #2f3d6e, pale sky #eef4fb, sky accent #4f9be0
-   TYPE Jost 300 for names, Jost 400 for text, small uppercase only in footer headings
+   TYPE "Be Vietnam Pro" 300 for names, "Be Vietnam Pro" 400 for text, small uppercase only in footer headings
    LAYOUT laptop: gallery 7/12 left, store info 5/12 right; phone: name, gallery, info stacked */
 :root{color-scheme:light;--bg:#fff;--ink:#1d2541;--navy:#2f3d6e;--navy2:#26325c;--sky:#eef4fb;--sky2:#dbe8f6;--accent:#4f9be0;--mute:#5d6683;--line:#e3e7ef}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 Jost,"Segoe UI",system-ui,sans-serif;overflow-x:clip;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro","Segoe UI",system-ui,sans-serif;overflow-x:clip;margin:0}
 a{color:inherit}
 img{display:block}
 button{font:inherit;color:inherit}
@@ -113,7 +119,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .contact>div>p{color:var(--mute);margin-top:12px;max-width:28em}
 form{display:grid;gap:16px;align-content:start}
 label{display:grid;gap:6px;font-size:15px}
-input,select,textarea{font:16px Jost,sans-serif;padding:12px 14px;border:1px solid #c7cfdd;background:#fff;color:var(--ink);width:100%;border-radius:0}
+input,select,textarea{font:16px "Be Vietnam Pro",sans-serif;padding:12px 14px;border:1px solid #c7cfdd;background:#fff;color:var(--ink);width:100%;border-radius:0}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:0}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 .ok{background:var(--sky);color:var(--navy);padding:14px 16px;font-size:15px}
@@ -173,7 +179,12 @@ dialog::backdrop{background:rgba(29,37,65,.55)}
 @media(max-width:760px){.hopthumbs{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .hopwide{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important}
 @media(max-width:760px){.hopwide{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:760px){.cats{gap:0 22px;padding-inline:16px;font-size:14px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}.logo img{height:28px}}
+@media(max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px 12px}.card h3{font-size:15px}.card p{font-size:13px}.card .price{font-size:14px;white-space:normal}.add{width:34px;height:34px;font-size:18px}.tag{font-size:11px;padding:1px 8px;left:8px;top:8px}}
 </style>
+</head>
+<body>
+
 
 <div class="topbar g">STEP WITH STYLE</div>
 <header>
@@ -411,3 +422,6 @@ lb.addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[
 <script>{const f=document.getElementById('hop3d'),im=document.getElementById('hopImg'),bs=document.querySelectorAll('.hopthumbs button');bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));if(b.dataset['3d']){im.hidden=true;f.hidden=false}else{im.src=b.dataset.src;im.alt='Hộp giày Cleric, '+b.getAttribute('aria-label');f.hidden=true;im.hidden=false}})}</script>
 
 
+
+</body>
+</html>
