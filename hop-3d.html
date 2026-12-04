@@ -14,7 +14,7 @@ button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 #stage{position:relative;flex:1;min-height:280px;overflow:hidden;touch-action:none;cursor:grab;background:radial-gradient(ellipse at 50% 45%,#fbfcfe 0%,#eef4fb 60%,#dbe8f6 100%)}
 #stage:active{cursor:grabbing}
 #view{position:absolute;inset:0;perspective:2600px;perspective-origin:50% 42%}
-#world{position:absolute;left:50%;top:60%;transform-style:preserve-3d}
+#world{position:absolute;left:50%;top:64%;transform-style:preserve-3d}
 .g{position:absolute;transform-style:preserve-3d}
 .f{position:absolute;backface-visibility:hidden;background-size:100% 100%}
 .in{background:#efede8}
@@ -70,17 +70,17 @@ const base=grp(world,'');
 box(base,320,130,220,{front:T('base_front'),back:T('base_back'),left:T('base_left'),right:T('base_right'),bottom:T('base_bottom')},'top');
 const lid=grp(world,'');lid.id='lid';
 box(lid,324.2,40.2,224.2,{front:T('lid_front'),back:T('lid_back'),left:T('lid_left'),right:T('lid_right'),top:T('lid_top')},'bottom');
-const CLOSED=`translateY(${-45*S}px)`;
-const OPEN=`translateY(${-112*S}px) translateZ(${-205*S}px) rotateX(-68deg)`;
+const H=a=>`translateY(${-25*S}px) translateZ(${-112.1*S}px) rotateX(${a}deg) translateZ(${112.1*S}px) translateY(${-20.1*S}px)`;
+const CLOSED=H(0),OPEN=H(100);
 let open=false;lid.style.transform=CLOSED;
 const lidBtn=document.getElementById('lidBtn');
 lidBtn.onclick=()=>{open=!open;lid.style.transform=open?OPEN:CLOSED;lidBtn.textContent=open?'Đóng nắp':'Mở nắp'};
 let rx=-22,ry=-32,zoom=1,fit=1,spin=false,anim=null;
-function fitScale(){const w=stage.clientWidth,h=stage.clientHeight;fit=Math.min(w/(480*S),h/(380*S))}
+function fitScale(){const w=stage.clientWidth,h=stage.clientHeight;fit=Math.min(w/(600*S),h/(540*S))}
 function render(){world.style.transform=`scale(${(fit*zoom).toFixed(3)}) rotateX(${rx}deg) rotateY(${ry}deg)`}
 new ResizeObserver(()=>{fitScale();render()}).observe(stage);
 let drag=null;const pts=new Map();
-stage.addEventListener('pointerdown',e=>{stage.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);drag={x:e.clientX,y:e.clientY,rx,ry};stopAnim();});
+stage.addEventListener('pointerdown',e=>{if(spin){spin=false;document.getElementById('spinBtn').setAttribute('aria-pressed',false)}stage.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);drag={x:e.clientX,y:e.clientY,rx,ry};stopAnim();});
 stage.addEventListener('pointermove',e=>{
   if(!pts.has(e.pointerId))return;
   const prev=pts.get(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);
@@ -88,7 +88,7 @@ stage.addEventListener('pointermove',e=>{
     const others=[...pts.entries()].filter(([k])=>k!==e.pointerId)[0][1];const d0=Math.hypot(prev[0]-others[0],prev[1]-others[1]);
     if(d0>0){zoom=Math.min(2.2,Math.max(.6,zoom*d/d0));render()}return}
   if(!drag)return;
-  ry=drag.ry+(e.clientX-drag.x)*.4;rx=Math.max(-89,Math.min(89,drag.rx-(e.clientY-drag.y)*.35));render();
+  ry=drag.ry+(e.clientX-drag.x)*.3;rx=Math.max(-70,Math.min(5,drag.rx-(e.clientY-drag.y)*.25));render();
 });
 const up=e=>{pts.delete(e.pointerId);if(pts.size===0)drag=null};
 stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
