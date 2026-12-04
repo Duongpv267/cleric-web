@@ -1,0 +1,398 @@
+<title>Cleric Step With Style</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE hushed luxury store page, modelled on a maison "find a store" page
+   IDEA a boutique's store-locator page: centred logo, breadcrumb, store name, gallery beside address and hours, service band, column footer
+   PICTURE the store gallery: real Cleric box photos large, with a pager
+   COLOUR white ground, ink #1d2541, Cleric navy #2f3d6e, pale sky #eef4fb, sky accent #4f9be0
+   TYPE Jost 300 for names, Jost 400 for text, small uppercase only in footer headings
+   LAYOUT laptop: gallery 7/12 left, store info 5/12 right; phone: name, gallery, info stacked */
+:root{color-scheme:light;--bg:#fff;--ink:#1d2541;--navy:#2f3d6e;--navy2:#26325c;--sky:#eef4fb;--sky2:#dbe8f6;--accent:#4f9be0;--mute:#5d6683;--line:#e3e7ef}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Jost,"Segoe UI",system-ui,sans-serif;overflow-x:clip;margin:0}
+a{color:inherit}
+img{display:block}
+button{font:inherit;color:inherit}
+.g{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:300;line-height:1.1;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(38px,4.6vw,56px)}
+h2{font-size:clamp(28px,3.2vw,40px)}
+h3{font-size:18px;font-weight:400}
+p{margin:0}
+.topbar{background:var(--navy);color:#fff;text-align:center;font-size:13px;padding-block:8px;letter-spacing:.06em}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#fff;z-index:21}
+.hbar{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;height:76px}
+.ib{display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;padding:0 6px;background:none;border:0;cursor:pointer;font-size:15px;text-decoration:none}
+.ib svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:1.4}
+.right{justify-self:end;display:flex;gap:4px}
+.logo{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none}
+.logo img{height:46px;width:auto}
+.cartn{font-size:13px;background:var(--navy);color:#fff;border-radius:10px;padding:0 7px;line-height:20px}
+.cats{display:flex;justify-content:center;flex-wrap:wrap;gap:0 clamp(16px,3vw,40px);border-top:1px solid var(--line);font-size:15px}
+.cats a{padding:12px 0;text-decoration:none;border-bottom:1px solid transparent}
+.cats a:hover{border-color:var(--navy)}
+.drawer{position:fixed;inset:0;z-index:40;background:rgba(29,37,65,.4)}
+.drawer nav{background:#fff;width:min(360px,88vw);height:100%;padding:24px max(24px,env(safe-area-inset-left,0px));display:grid;align-content:start;gap:4px}
+.drawer nav a{padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:18px;font-weight:300}
+.crumb{font-size:14px;color:var(--mute);padding-block:22px 0}
+.crumb a{text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.crumb span{margin:0 8px}
+.store{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);padding-block:22px clamp(48px,6vw,88px);align-items:start}
+.gal{position:relative;background:#f1f2f6}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slides img{flex:0 0 100%;width:100%;aspect-ratio:1/0.9;object-fit:cover;scroll-snap-align:start}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;font-size:14px;color:var(--mute)}
+.pager div{display:flex;gap:4px}
+.pager button{width:44px;height:44px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:18px}
+.pager button:hover{background:var(--sky)}
+.info{display:grid;gap:26px;position:sticky;top:180px}
+.info .desc{color:var(--mute);font-size:17px}
+.blk{border-top:1px solid var(--line);padding-top:18px;display:grid;gap:6px}
+.blk h3{font-size:15px;color:var(--mute);font-weight:400}
+.todo{color:#8a5200;background:#fff3df;padding:1px 6px;font-size:14px}
+.hours{width:100%;border-collapse:collapse;font-size:15px}
+.hours td{padding:5px 0;border-bottom:1px dashed var(--line)}
+.hours td:last-child{text-align:right}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border:1px solid var(--navy);background:var(--navy);color:#fff;text-decoration:none;font-size:15px;cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--navy2)}
+.btn.ghost{background:#fff;color:var(--navy)}
+.btn.ghost:hover{background:var(--sky)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sec{padding-block:clamp(48px,6vw,88px);border-top:1px solid var(--line)}
+.shead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px;margin-bottom:30px}
+.shead p{color:var(--mute);margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 18px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:15px}
+.chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px) clamp(14px,2vw,24px)}
+.card{display:flex;flex-direction:column;text-align:left;background:none;border:0;padding:0;cursor:pointer}
+.tile{position:relative;aspect-ratio:1/1;background:var(--sky);display:grid;place-items:center;overflow:hidden}
+.tile.photo{aspect-ratio:3/4;background:#eef0f4}
+.tile.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.tile.photo .alt{opacity:0}
+.card:hover .tile.photo .alt{opacity:1}
+.card:hover .tile.photo img{transform:scale(1.03)}
+.tag,.add{z-index:1}
+.dgal{background:#eef0f4;display:grid;align-content:start}
+.dgal>img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.thumbs{display:flex;gap:6px;padding:8px}
+.thumbs button{width:64px;height:84px;padding:0;border:1px solid transparent;cursor:pointer;background:none}
+.thumbs button[aria-pressed=true]{border-color:var(--navy)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;left:12px;top:12px;background:#fff;color:var(--navy);font-size:13px;padding:2px 10px}
+.add{position:absolute;right:10px;bottom:10px;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;font-size:22px;line-height:1}
+.card h3{margin-top:14px}
+.card .sub{color:var(--mute);font-size:14px}
+.card .price{color:var(--navy);margin-top:4px;white-space:nowrap}
+.sw{display:flex;gap:6px;margin-top:8px}
+.sw i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+.note{margin-top:26px;font-size:14px;color:var(--mute)}
+.boxband{background:var(--sky)}
+.boxgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding-block:clamp(48px,6vw,88px)}
+.boxgrid img{width:100%;height:auto}
+.boxgrid .boxcut{width:min(100%,560px);justify-self:center;filter:drop-shadow(0 24px 22px rgba(47,61,110,.18))}
+.boxgrid p{color:var(--mute);margin-top:16px;max-width:32em}
+.boxgrid ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px}
+.boxgrid li{display:flex;gap:14px;align-items:baseline}
+.boxgrid li::before{content:"";flex:none;width:18px;height:1px;background:var(--navy);transform:translateY(-4px)}
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.svc div{padding:28px 20px;text-align:center;display:grid;justify-items:center;gap:8px;border-right:1px solid var(--line)}
+.svc div:last-child{border-right:0}
+.svc svg{width:30px;height:30px;stroke:var(--navy);fill:none;stroke-width:1.3}
+.svc b{font-weight:400}
+.svc span{font-size:14px;color:var(--mute)}
+.contact{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,72px)}
+.contact>div>p{color:var(--mute);margin-top:12px;max-width:28em}
+form{display:grid;gap:16px;align-content:start}
+label{display:grid;gap:6px;font-size:15px}
+input,select,textarea{font:16px Jost,sans-serif;padding:12px 14px;border:1px solid #c7cfdd;background:#fff;color:var(--ink);width:100%;border-radius:0}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:0}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.ok{background:var(--sky);color:var(--navy);padding:14px 16px;font-size:15px}
+footer{background:var(--navy2);color:#d3daee;padding-block:56px 32px}
+.fcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.4fr);gap:28px}
+.fcols h4{font-size:13px;font-weight:500;letter-spacing:.08em;color:#fff;margin:0 0 14px}
+.fcols ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
+.fcols a{text-decoration:none}
+.fcols a:hover{text-decoration:underline}
+.news{display:flex;gap:0;margin-top:4px}
+.news input{border:1px solid #6d7aa5;background:transparent;color:#fff}
+.news input::placeholder{color:#aab4d3}
+.news button{min-height:48px;padding:0 18px;white-space:nowrap;flex:none;background:#fff;color:var(--navy);border:0;cursor:pointer}
+.fbot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-top:44px;padding-top:24px;border-top:1px solid #45528a;font-size:14px}
+.fbot img{height:40px;width:auto}
+dialog{border:0;padding:0;width:min(880px,calc(100vw - 32px));max-width:none;color:var(--ink);background:#fff;color-scheme:light}
+#dlg .dlg{background:#fff}
+#dlg .body{background:linear-gradient(180deg,#fff 0%,var(--sky) 100%);color:var(--ink)}
+#dlg .body h2,#dlg .body h3{color:var(--navy)}
+#dlg .body .price{color:var(--navy)}
+dialog::backdrop{background:rgba(29,37,65,.55)}
+.dlg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+
+.dlg .body{padding:30px;display:grid;gap:14px;align-content:start}
+.dlg ul{margin:0;padding-left:18px;color:var(--mute)}
+.x{position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;background:#fff;font-size:24px;cursor:pointer;color:var(--navy);z-index:2}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 20px;font-size:15px;z-index:50}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.svc div:nth-child(2){border-right:0}.svc div:nth-child(-n+2){border-bottom:1px solid var(--line)}.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}.fcols .nl{grid-column:1/-1}}
+@media(max-width:760px){.store,.boxgrid,.contact,.dlg{grid-template-columns:minmax(0,1fr)}.info{position:static}.ib .t{display:none}.logo img{height:32px}.right .ib:first-child{display:none}.ib{min-width:40px;padding:0 4px}.dgal>img{aspect-ratio:4/3}.cats{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto}.cats a{white-space:nowrap}}
+@media(max-width:480px){.grid{grid-template-columns:minmax(0,1fr)}.row2{grid-template-columns:minmax(0,1fr)}.svc{grid-template-columns:minmax(0,1fr)}.svc div{border-right:0!important;border-bottom:1px solid var(--line)}.svc div:last-child{border-bottom:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile.photo img{transition:none}}
+.kho{columns:4 220px;column-gap:14px}
+.kho button{display:block;width:100%;margin:0 0 14px;padding:0;border:0;background:#eef0f4;cursor:zoom-in;break-inside:avoid;overflow:hidden}
+.kho img{display:block;width:100%;height:auto;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.kho button:hover img{transform:scale(1.03)}
+.kho button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.khomore{display:flex;justify-content:center;gap:16px;align-items:center;margin-top:28px;color:var(--mute);font-size:15px;flex-wrap:wrap}
+#lb{width:min(1000px,calc(100vw - 32px));background:#0f1426}
+#lb .lbw{position:relative;display:grid;place-items:center;min-height:50vh}
+#lb img{max-width:100%;max-height:calc(100vh - 120px);display:block}
+#lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:var(--navy);font-size:24px;cursor:pointer}
+#lb .pv{left:10px}#lb .nx{right:10px}
+#lb .cap{color:#d3daee;text-align:center;font-size:14px;padding:10px}
+@media(max-width:480px){.kho{columns:2;column-gap:8px}.kho button{margin-bottom:8px}}
+.hopgal{display:grid;gap:12px;justify-self:center;width:min(100%,600px)}
+.hopmain{width:100%;height:auto;display:block;background:#fff;border-radius:4px;box-shadow:0 24px 40px -20px rgba(47,61,110,.35)}
+.hopthumbs{display:flex;gap:10px}
+.hopthumbs button{width:84px;padding:0;border:2px solid transparent;background:#fff;cursor:pointer}
+.hopthumbs button[aria-pressed=true]{border-color:var(--navy)}
+.hopthumbs img{display:block;width:100%;height:auto}
+</style>
+
+<div class="topbar g">STEP WITH STYLE</div>
+<header>
+  <div class="hbar g">
+    <div><button class="ib" id="menuBtn" type="button" aria-label="Mở menu"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg><span class="t">Menu</span></button></div>
+    <a class="logo" href="#top" aria-label="Cleric trang chủ"><img src="img/word.png" alt="Cleric, Step With Style"></a>
+    <div class="right">
+      <a class="ib" href="#san-pham" aria-label="Tìm mẫu"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/></svg></a>
+      <a class="ib" href="#lien-he" aria-label="Liên hệ"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a>
+      <a class="ib" href="#lien-he" aria-label="Giỏ hàng"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg><span class="cartn" id="cartN">0</span></a>
+    </div>
+  </div>
+  <nav class="cats g" aria-label="Danh mục">
+    <a href="#san-pham" data-f="Nữ">Giày nữ</a>
+    <a href="#san-pham" data-f="Nam">Giày nam</a>
+    <a href="#san-pham" data-f="Tất cả">Mới về</a>
+    <a href="#kho-anh">Kho ảnh</a>
+    <a href="#hop-qua">Hộp quà</a>
+    <a href="#top">Cửa hàng</a>
+  </nav>
+</header>
+<div class="drawer" id="drawer" hidden>
+  <nav aria-label="Menu">
+    <button class="ib" id="closeMenu" type="button" style="justify-self:end">Đóng ×</button>
+    <a href="#san-pham" data-f="Tất cả">Tất cả sản phẩm</a>
+    <a href="#san-pham" data-f="Nữ">Giày nữ</a>
+    <a href="#san-pham" data-f="Nam">Giày nam</a>
+    <a href="#hop-qua">Hộp quà Cleric</a>
+    <a href="#top">Cửa hàng</a>
+    <a href="#lien-he">Liên hệ và đặt hàng</a>
+  </nav>
+</div>
+
+<main id="top">
+  <div class="g"><div class="wrap crumb"><a href="#top">Tìm cửa hàng</a><span>›</span><a href="#top">Việt Nam</a><span>›</span>Cleric</div></div>
+
+  <section class="g">
+    <div class="wrap store">
+      <div>
+        <div class="gal">
+          <div class="slides" id="slides" tabindex="0" aria-label="Ảnh cửa hàng">
+            <img src="img/bb-nude.jpg" alt="Giày búp bê da bóng Cleric màu kem bên hộp Cleric">
+            <img src="img/bb-den-hop.jpg" alt="Giày búp bê Cleric màu đen trong hộp" loading="lazy">
+            <img src="img/gt-nam.jpg" alt="Giày tây Cleric nam, đế cao su" loading="lazy">
+            <img src="img/hop-b.jpg" alt="Hộp giày Cleric mới nắp trắng thân xanh navy" loading="lazy">
+          </div>
+        </div>
+        <div class="pager"><span id="count">Ảnh 1 / 4</span><div><button type="button" id="prev" aria-label="Ảnh trước">‹</button><button type="button" id="next" aria-label="Ảnh sau">›</button></div></div>
+      </div>
+      <div class="info">
+        <h1>Cleric</h1>
+        <p class="desc">Giày da cho nữ và nam: búp bê da bóng mềm êm, giày tây da thật phối khoá. Mỗi đôi được đóng trong hộp Cleric, nhận bán lẻ và bán sỉ.</p>
+        <div class="blk"><h3>Địa chỉ</h3><p><span class="todo">cần bổ sung</span></p></div>
+        <div class="blk"><h3>Hotline / Zalo</h3><p>Dung · <span id="phoneTxt"><span class="todo">số cần bổ sung</span></span></p><p class="sub" id="zaloHint" style="font-size:14px;color:var(--mute)">Trên Zalo, tìm "Dung" hoặc nhóm "Dung Dova Chào Sỉ - Giày".</p></div>
+        <div class="blk"><h3>Giờ mở cửa</h3>
+          <table class="hours"><tbody>
+            <tr><td>Thứ Hai đến Chủ Nhật</td><td>Mở cửa cả ngày</td></tr>
+            <tr><td>Ngày lễ, Tết</td><td>Vẫn mở cửa</td></tr>
+          </tbody></table>
+        </div>
+        <div class="btns"><a class="btn" href="#lien-he" id="zaloBtn">Nhắn Zalo Dung</a><a class="btn ghost" href="#lien-he" id="callBtn" hidden>Gọi ngay</a><a class="btn ghost" href="#san-pham">Xem sản phẩm</a></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="g"><div class="wrap svc">
+    <div><svg viewBox="0 0 32 32"><path d="M8 4h16v24H8z"/><path d="M12 10h8M12 15h8M12 20h5"/></svg><b>Tư vấn size</b><span>Nữ 35 đến 38, nam 39 đến 44</span></div>
+    <div><svg viewBox="0 0 32 32"><path d="M4 12h24v16H4z"/><path d="M2 8h28v4H2zM16 8v20"/></svg><b>Hộp quà Cleric</b><span>Full box, giấy nến cho mọi đơn</span></div>
+    <div><svg viewBox="0 0 32 32"><path d="M4 26h24M7 26V12M13 26V8M19 26V14M25 26V5"/></svg><b>Bán sỉ</b><span>Xuất hoá đơn cho khách sỉ</span></div>
+    <div><svg viewBox="0 0 32 32"><path d="M6 6h20v15H14l-6 5v-5H6z"/></svg><b>Chăm sóc khách hàng</b><span>Nhắn Zalo hoặc gửi form bên dưới</span></div>
+  </div></div>
+
+  <section class="g" id="san-pham">
+    <div class="wrap sec" style="border-top:0">
+      <div class="shead">
+        <div><h2>Mẫu đang có tại cửa hàng</h2><p>Bấm vào một mẫu để xem thêm ảnh, chi tiết và đặt hàng.</p></div>
+        <div class="chips" id="chips" role="group" aria-label="Lọc theo loại"></div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="note">Ảnh chụp thật từ lô hàng. Giá đang hiển thị là giá sỉ; giá lẻ sẽ cập nhật sau.</p>
+    </div>
+  </section>
+
+
+  <section class="g" id="kho-anh">
+    <div class="wrap sec">
+      <div class="shead">
+        <div><h2>Kho ảnh hàng mới về</h2><p>Ảnh thật từ các lô hàng gần đây. Thấy mẫu ưng ý, bấm vào ảnh để xem lớn rồi nhắn Zalo để hỏi giá, size.</p></div>
+      </div>
+      <div class="kho" id="kho"></div>
+      <div class="khomore"><span id="khoCount"></span><button class="btn ghost" id="khoMore" type="button">Xem thêm ảnh</button></div>
+    </div>
+  </section>
+
+  <section class="boxband g" id="hop-qua">
+    <div class="wrap boxgrid">
+      <div class="hopgal"><img class="hopmain" id="hopMain" src="img/hop-a.jpg" width="1055" height="880" alt="Hộp giày Cleric mới: nắp trắng logo Cleric, thân xanh navy có nhãn CODE, COLOR, SIZE" loading="lazy"><div class="hopthumbs"><button type="button" aria-pressed="true" data-src="img/hop-a.jpg" aria-label="Xem góc nhãn thông tin"><img src="img/hop-a.jpg" alt=""></button><button type="button" aria-pressed="false" data-src="img/hop-b.jpg" aria-label="Xem góc mặt hông"><img src="img/hop-b.jpg" alt=""></button></div></div>
+      <div>
+        <h2>Mở hộp là thấy được nâng niu</h2>
+        <p>Mỗi đôi giày Cleric đến tay bạn trong chiếc hộp nắp trắng, thân xanh navy. Mặt hông có nhãn ghi sẵn mã, màu và size, nhìn là biết đôi nào, khỏi mở từng hộp. Tự mang cũng sang, mang tặng cũng trọn vẹn.</p>
+        <ul>
+          <li>Hộp cứng 32 × 22 × 13 cm, giữ dáng giày khi cất tủ</li>
+          <li>Logo Cleric trên nắp, dòng Step With Style chạy quanh viền</li>
+          <li>Nhãn CLERIC ở mặt hông: CODE, COLOR, SIZE (EU)</li>
+          <li>Có sẵn trong mọi đơn, không tính thêm phí</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="g" id="lien-he">
+    <div class="wrap sec contact">
+      <div>
+        <h2>Đặt hàng hoặc hỏi mẫu</h2>
+        <p>Để lại tên và số điện thoại, Cleric sẽ liên hệ tư vấn mẫu, màu, size và báo giá sỉ.</p>
+      </div>
+      <form id="order" novalidate>
+        <div class="row2">
+          <label for="f-name">Họ tên<input id="f-name" name="name" autocomplete="name"></label>
+          <label for="f-phone">Số điện thoại<input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel"></label>
+        </div>
+        <div class="row2">
+          <label for="f-item">Mẫu quan tâm<select id="f-item" name="item"></select></label>
+          <label for="f-size">Size<select id="f-size" name="size"><option>35</option><option>36</option><option selected>37</option><option>38</option><option>39</option><option>40</option><option>41</option><option>42</option><option>43</option><option>44</option></select></label>
+        </div>
+        <label for="f-note">Ghi chú (màu, địa chỉ giao, mua sỉ hay lẻ)<textarea id="f-note" name="note" rows="3"></textarea></label>
+        <div><button class="btn" type="submit">Gửi yêu cầu</button></div>
+        <div class="ok" id="ok" hidden></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="g">
+  <div class="wrap">
+    <div class="fcols">
+      <div><h4>SẢN PHẨM</h4><ul><li><a href="#san-pham" data-f="Nữ">Giày nữ</a></li><li><a href="#san-pham" data-f="Nam">Giày nam</a></li><li><a href="#san-pham" data-f="Tất cả">Mới về</a></li></ul></div>
+      <div><h4>DỊCH VỤ</h4><ul><li><a href="#lien-he">Tư vấn size</a></li><li><a href="#hop-qua">Hộp quà</a></li><li><a href="#lien-he">Bán sỉ</a></li></ul></div>
+      <div><h4>ĐƠN HÀNG</h4><ul><li><a href="#lien-he">Đặt hàng</a></li><li><a href="#lien-he">Hỏi giá sỉ</a></li></ul></div>
+      <div><h4>CLERIC</h4><ul><li><a href="#top">Cửa hàng</a></li><li><a href="#hop-qua">Câu chuyện hộp Cleric</a></li></ul></div>
+      <div class="nl"><h4>NHẬN TIN MẪU MỚI</h4><form class="news" id="news" novalidate><label for="n-mail" style="display:none">Email</label><input id="n-mail" type="email" placeholder="Email của bạn" autocomplete="email"><button type="submit">Đăng ký</button></form><p id="newsOk" style="font-size:14px;margin-top:8px" hidden></p></div>
+    </div>
+    <div class="fbot"><img src="img/word-w.png" alt="Cleric"><span>© 2026 Cleric. Step With Style.</span></div>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-label="Chi tiết sản phẩm"><div style="position:relative"><button class="x" id="x" type="button" aria-label="Đóng">×</button><div class="dlg" id="dlgBody"></div></div></dialog>
+<dialog id="lb" aria-label="Xem ảnh lớn"><div class="lbw"><button class="x" id="lbx" type="button" aria-label="Đóng">×</button><img id="lbi" alt=""><button class="nav pv" id="lbp" type="button" aria-label="Ảnh trước">‹</button><button class="nav nx" id="lbn" type="button" aria-label="Ảnh sau">›</button></div><div class="cap" id="lbc"></div></dialog>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+const P=[
+ {id:'bb-kem',cat:'Nữ',name:'Búp bê da bóng Cleric',color:'Kem',sub:'Da bóng mềm, nơ khoá kim loại',price:'195.000đ',pnote:'giá sỉ',tag:'Mới về',imgs:['img/bb-nude.jpg','img/bb-nude-top.jpg'],
+  desc:['Phiên bản cao cấp từ da tới đế, mềm dẻo, êm ngay từ lần đi đầu','Mũi vuông, nơ vải phối khoá kim loại','Size 35 đến 38','Full box Cleric']},
+ {id:'bb-den',cat:'Nữ',name:'Búp bê da bóng Cleric',color:'Đen',sub:'Da bóng mềm, nơ khoá kim loại',price:'195.000đ',pnote:'giá sỉ',tag:'Mới về',imgs:['img/bb-den.jpg','img/bb-den-hop.jpg'],
+  desc:['Phiên bản cao cấp từ da tới đế, mềm dẻo, êm ngay từ lần đi đầu','Mũi vuông, nơ vải phối khoá kim loại','Size 35 đến 38','Full box Cleric']},
+ {id:'gt-nam',cat:'Nam',name:'Giày tây Cleric nam phối khoá',color:'Đen, nâu',sub:'100% da thật, đế cao su chống trơn',price:'405.000đ',pnote:'giá sỉ',tag:'Đặt trước',imgs:['img/gt-nam-2.jpg','img/gt-nam.jpg'],
+  desc:['Chất liệu 100% da thật','Lót có lớp đệm êm, thoải mái cho chân','Đế cao su chống trơn trượt, hợp đi lại nhiều','Size 39 đến 44, thùng 12 đôi','Hàng trả sau 7 đến 10 ngày, xuất hoá đơn cho khách sỉ']},
+ {id:'penny',cat:'Nam',name:'Giày lười Cleric da hạt',color:'Đen phối nâu',sub:'Da hạt, quai ngang phối màu, đế cao su',price:'Liên hệ',tag:'Mới về',imgs:['img/penny.jpg','img/penny-2.jpg'],
+  desc:['Mặt da hạt đen, quai ngang và gót phối da nâu','Đường chỉ nổi quanh mũi giày','Đế cao su đen','Full box Cleric']}
+];
+
+const cats=['Tất cả',...new Set(P.map(p=>p.cat))];
+let cur='Tất cả',cart=0;
+const $=id=>document.getElementById(id);
+const chips=$('chips'),grid=$('grid');
+const renderChips=()=>{chips.innerHTML=cats.map(c=>`<button class="chip" type="button" aria-pressed="${c===cur}" data-c="${c}">${c}</button>`).join('')};
+const renderGrid=()=>{grid.innerHTML=P.filter(p=>cur==='Tất cả'||p.cat===cur).map(p=>`<button class="card" type="button" data-id="${p.id}"><div class="tile photo">${p.tag?`<span class="tag">${p.tag}</span>`:''}<img src="${p.imgs[0]}" alt="${p.name} màu ${p.color}" loading="lazy">${p.imgs[1]?`<img class="alt" src="${p.imgs[1]}" alt="" loading="lazy">`:''}<span class="add" aria-hidden="true">+</span></div><h3>${p.name}</h3><div class="sub">Màu ${p.color} · ${p.sub}</div><div class="price">${p.price}${p.pnote?` <span class="sub">(${p.pnote})</span>`:''}</div></button>`).join('')};
+const setCat=c=>{if(!cats.includes(c))return;cur=c;renderChips();renderGrid()};
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)setCat(b.dataset.c)});
+document.querySelectorAll('[data-f]').forEach(a=>a.addEventListener('click',()=>{setCat(a.dataset.f);$('drawer').hidden=true}));
+const toast=t=>{const el=$('toast');el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2400)};
+const dlg=$('dlg'),body=$('dlgBody');
+const open=p=>{
+ body.innerHTML=`<div class="dgal"><img id="dImg" src="${p.imgs[0]}" alt="${p.name} màu ${p.color}">${p.imgs.length>1?`<div class="thumbs">${p.imgs.map((s,i)=>`<button type="button" data-s="${s}" aria-pressed="${i===0}"><img src="${s}" alt="Ảnh ${i+1}"></button>`).join('')}</div>`:''}</div><div class="body"><h3 style="font-size:28px;font-weight:300">${p.name}</h3><div class="sub">Màu ${p.color}</div><div style="color:var(--navy);font-size:20px">${p.price}${p.pnote?` <span style="font-size:14px;color:var(--mute)">(${p.pnote})</span>`:''}</div><ul>${p.desc.map(d=>`<li>${d}</li>`).join('')}</ul><div class="btns"><button class="btn" type="button" id="dAdd">Thêm vào giỏ</button><a class="btn ghost" href="#lien-he" id="dBuy">Đặt mẫu này</a></div></div>`;
+ const th=body.querySelector('.thumbs');if(th)th.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;body.querySelector('#dImg').src=b.dataset.s;th.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ body.querySelector('#dAdd').addEventListener('click',()=>{cart++;$('cartN').textContent=cart;$('f-item').value=p.id;$('f-note').value=($('f-note').value?$('f-note').value+'\n':'')+`${p.name}, màu ${p.color}`;dlg.close();toast(`Đã thêm ${p.name} (${p.color})`)});
+ body.querySelector('#dBuy').addEventListener('click',()=>{$('f-item').value=p.id;dlg.close()});
+ dlg.showModal();
+};
+grid.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)open(P.find(p=>p.id===c.dataset.id))});
+$('x').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+$('menuBtn').addEventListener('click',()=>{$('drawer').hidden=false});
+$('closeMenu').addEventListener('click',()=>{$('drawer').hidden=true});
+$('drawer').addEventListener('click',e=>{if(e.target.id==='drawer'||e.target.tagName==='A')$('drawer').hidden=true});
+const sl=$('slides'),n=sl.children.length;
+const idx=()=>Math.round(sl.scrollLeft/sl.clientWidth);
+const go=i=>{i=(i+n)%n;sl.scrollTo({left:i*sl.clientWidth,behavior:'smooth'})};
+sl.addEventListener('scroll',()=>{$('count').textContent=`Ảnh ${idx()+1} / ${n}`});
+$('prev').addEventListener('click',()=>go(idx()-1));$('next').addEventListener('click',()=>go(idx()+1));
+sl.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(idx()-1);if(e.key==='ArrowRight')go(idx()+1)});
+const sel=$('f-item');
+sel.innerHTML=P.map(p=>`<option value="${p.id}">${p.name} (${p.color})</option>`).join('')+'<option value="khac">Mẫu khác / hỏi giá sỉ</option>';
+const form=$('order'),ok=$('ok');
+form.addEventListener('submit',e=>{e.preventDefault();const nm=form.name.value.trim(),ph=form.phone.value.trim();ok.hidden=false;
+ if(!nm||!ph){ok.textContent='Vui lòng nhập họ tên và số điện thoại.';return}
+ ok.textContent=`Cảm ơn ${nm}. Đã ghi nhận yêu cầu mẫu "${sel.options[sel.selectedIndex].text}", size ${form.size.value}. (Bản xem thử: form chưa nối với email hay Zalo nên yêu cầu chưa được gửi đi.)`});
+$('news').addEventListener('submit',e=>{e.preventDefault();const p=$('newsOk');p.hidden=false;p.textContent='Bản xem thử: chưa nối với hệ thống email.'});
+renderChips();renderGrid();
+// Số điện thoại Dung: điền vào đây (ví dụ '0901234567') là nút Zalo và nút Gọi tự hoạt động
+const PHONE='';
+if(PHONE){$('phoneTxt').textContent=PHONE;$('zaloBtn').href='https://zalo.me/'+PHONE;$('callBtn').href='tel:'+PHONE;$('callBtn').hidden=false;$('zaloHint').hidden=true}
+}
+</script>
+<script>
+{
+const K=[["416",600,800],["415",800,800],["414",369,800],["413",800,795],["412",600,800],["411",600,800],["410",600,800],["409",600,800],["408",800,671],["407",600,800],["406",800,653],["405",800,722],["404",800,565],["403",761,800],["402",800,800],["401",600,800],["001",800,800],["002",600,800],["003",600,800],["004",800,759],["005",600,800],["006",600,800],["007",754,800],["008",752,800],["009",800,750],["010",600,800],["011",600,800],["012",600,800],["013",600,800],["014",600,800],["015",600,800],["016",662,800],["017",600,800],["018",600,800],["019",800,776],["020",600,800],["021",600,800],["022",800,450],["023",800,599],["024",600,800],["025",600,800],["026",600,800],["027",600,800],["028",800,629],["029",721,800],["030",600,800],["031",600,800],["032",800,600],["033",600,800],["034",759,800],["035",600,800],["036",600,800],["037",716,800],["038",534,800],["039",765,800],["040",800,647],["041",600,800],["042",600,800],["043",600,800],["044",600,800],["045",662,800],["046",600,800],["047",600,800],["048",600,800],["049",600,800],["050",600,800],["051",600,800],["052",600,800],["053",600,800],["054",600,800],["055",600,800],["056",655,800],["057",600,800],["058",800,450],["059",800,713],["060",800,450],["061",600,800],["062",800,450],["063",800,800],["064",800,800],["065",800,800],["066",800,800],["067",800,800],["068",800,800],["069",600,800],["070",800,800],["071",800,800],["072",605,800],["073",600,800],["074",800,800],["075",800,800],["076",600,800],["077",800,800],["078",600,800],["079",600,800],["080",600,800],["081",600,800],["082",600,800],["083",600,800],["084",600,800],["085",600,800],["086",600,800],["087",600,800],["088",600,800],["089",600,800],["090",600,800],["091",600,800],["092",600,800],["093",799,800],["094",800,800],["095",800,800],["096",600,800],["097",600,800],["098",600,800],["099",600,800],["100",600,800],["101",800,600],["102",800,600],["103",600,800],["104",800,600],["105",600,800],["106",800,800],["107",800,800],["108",800,800],["109",800,800],["110",800,800],["111",800,800],["112",600,800],["113",600,800],["114",600,800],["115",800,800],["116",637,800],["117",673,800],["118",599,800],["119",800,702],["120",600,800],["121",600,800],["122",599,800],["123",600,800],["124",600,800],["125",600,800],["126",599,800],["127",800,571],["128",600,800],["129",600,800],["130",800,591],["131",600,800],["132",600,800],["133",800,576],["134",800,582],["135",800,580],["136",800,582],["137",600,800],["138",600,800],["139",600,800],["140",600,800],["141",600,800],["142",600,800],["143",600,800],["144",600,800],["145",600,800],["146",600,800],["147",800,797],["148",678,800],["149",696,800],["150",752,800],["151",600,800],["152",600,800],["153",680,800],["154",600,800],["155",600,800],["156",600,800],["157",600,800],["158",600,800],["159",600,800],["160",800,600],["161",600,800],["162",600,800],["163",800,599],["164",600,800],["165",600,800],["166",600,800],["167",600,800],["168",600,800],["169",600,800],["170",800,708],["171",600,800],["172",600,800],["173",600,800],["174",600,800],["175",600,800],["176",600,800],["177",600,800],["178",600,800],["179",600,800],["180",600,800],["181",600,800],["182",600,800],["183",600,800],["184",600,800],["185",759,800],["186",600,800],["187",600,800],["188",600,800],["189",600,800],["190",600,800],["191",600,800],["192",600,800],["193",600,800],["194",603,800],["195",600,800],["196",600,800],["197",766,800],["198",384,313],["199",450,800],["200",800,500],["201",494,800],["202",667,800],["203",743,800],["204",679,800],["205",598,800],["206",600,800],["207",674,800],["208",641,800],["209",565,800],["210",698,800],["211",800,773],["212",636,800],["213",599,800],["214",600,800],["215",599,800],["216",599,800],["217",576,800],["218",600,800],["219",583,800],["220",800,800],["221",718,800],["222",800,800],["223",605,800],["224",800,600],["225",800,600],["226",600,800],["227",600,800],["228",600,800],["229",600,800],["230",800,800],["231",752,800],["232",800,600],["233",800,600],["234",800,600],["235",800,600],["236",800,600],["237",800,573],["238",800,600],["239",600,800],["240",800,600],["241",800,600],["242",800,600],["243",800,561],["244",600,800],["245",600,800],["246",600,800],["247",600,800],["248",600,800],["249",600,800],["250",600,800],["251",800,653],["252",800,634],["253",600,800],["254",600,800],["255",600,800],["256",600,800],["257",600,800],["258",600,800],["259",600,800],["260",600,800],["261",800,600],["262",800,652],["263",600,800],["264",800,711],["265",800,764],["266",800,754],["267",800,742],["268",600,800],["269",600,800],["270",800,600],["271",370,800],["272",600,800],["273",600,800],["274",600,800],["275",800,555],["276",800,677],["277",800,721],["278",800,731],["279",715,800],["280",800,800],["281",800,755],["282",800,686],["283",641,800],["284",800,758],["285",600,800],["286",600,800],["287",800,600],["288",800,600],["289",800,600],["290",800,450],["291",600,800],["292",600,800],["293",600,800],["294",800,450],["295",800,720],["296",800,687],["297",800,777],["298",800,756],["299",800,766],["300",600,800],["301",600,800],["302",600,800],["303",600,800],["304",600,800],["305",800,600],["306",800,666],["307",800,600],["308",450,800],["309",600,800],["310",600,800],["311",450,800],["312",800,703],["313",600,800],["314",800,635],["315",652,800],["316",600,800],["317",600,800],["318",600,800],["319",600,800],["320",600,800],["321",600,800],["322",600,800],["323",600,800],["324",600,800],["325",600,800],["326",600,800],["327",600,800],["328",600,800],["329",600,800],["330",600,800],["331",600,800],["332",600,800],["333",600,800],["334",600,800],["335",600,800],["336",600,800],["337",600,800],["338",641,800],["339",600,800],["340",641,800],["341",600,800],["342",800,681],["343",600,800],["344",600,800],["345",600,800],["346",600,800],["347",800,800],["348",600,800],["349",800,450],["350",600,800],["351",600,800],["352",600,800],["353",800,400],["354",800,534],["355",800,534],["356",600,800],["357",600,800],["358",600,800],["359",600,800],["360",600,800],["361",600,800],["362",600,800],["363",600,800],["364",600,800],["365",800,648],["366",800,644],["367",641,800],["368",800,673],["369",624,800],["370",800,628],["371",600,800],["372",600,800],["373",800,533],["374",800,363],["375",600,800],["376",594,800],["377",744,800],["378",600,800],["379",600,800],["380",600,800],["381",707,800],["382",641,800],["383",800,673],["384",355,800],["385",450,800],["386",355,800],["387",355,800],["388",355,800],["389",720,800],["390",800,738],["391",770,800],["392",595,800],["393",600,800],["394",600,800],["395",600,800],["396",600,800],["397",800,650],["398",688,800],["399",600,800],["400",600,800]],STEP=48;let shown=0,cur=0;
+const kho=document.getElementById('kho'),more=document.getElementById('khoMore'),cnt=document.getElementById('khoCount');
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc');
+const src=i=>'img/kho/k'+K[i][0]+'.jpg';
+function page(){const end=Math.min(K.length,shown+STEP);const f=document.createDocumentFragment();
+ for(let i=shown;i<end;i++){const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Xem ảnh '+(i+1));
+  const im=new Image();im.src=src(i);im.width=K[i][1];im.height=K[i][2];im.loading='lazy';im.decoding='async';im.alt='Ảnh hàng mới về số '+(i+1);
+  b.append(im);b.onclick=()=>open(i);f.append(b)}
+ kho.append(f);shown=end;cnt.textContent='Đang xem '+shown+' / '+K.length+' ảnh';more.hidden=shown>=K.length}
+function open(i){cur=(i+K.length)%K.length;lbi.src=src(cur);lbi.alt='Ảnh hàng mới về số '+(cur+1);lbc.textContent=(cur+1)+' / '+K.length;if(!lb.open)lb.showModal()}
+more.onclick=page;page();
+document.getElementById('lbx').onclick=()=>lb.close();
+document.getElementById('lbp').onclick=()=>open(cur-1);
+document.getElementById('lbn').onclick=()=>open(cur+1);
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')open(cur-1);if(e.key==='ArrowRight')open(cur+1)});
+let sx=null;lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)open(cur+(d<0?1:-1));sx=null});
+}
+</script>
+<script>{const m=document.getElementById('hopMain');document.querySelectorAll('.hopthumbs button').forEach(b=>b.onclick=()=>{m.src=b.dataset.src;document.querySelectorAll('.hopthumbs button').forEach(x=>x.setAttribute('aria-pressed',x===b))})}</script>
+
+
